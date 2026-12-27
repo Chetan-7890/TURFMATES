@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TurfSquad — Simple Turf Sports Guide & Player Portals</title>
+  <meta name="description" content="Simple player requirements guide for cricket, football, badminton singles & doubles, and more turf sports with Need Players and Join Party portals." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Midnight Navy + Royal Blue + Stadium Emerald (Light theme) */
+    :root, html[data-theme="light"] {
+      --bg: #EEF3F8;
+      --bg-grad: linear-gradient(180deg, #E6EEF6 0%, #EEF4F3 52%, #EDF2F7 100%);
+      --hero-grad: linear-gradient(125deg, #0D1F35 0%, #12324F 55%, #0F4C4C 100%);
+      --header-bg: #0D1F35;
+      --surface: #FFFFFF;
+      --surface-soft: #E5ECF3;
+      --border: #D4DEE9;
+      --ink: #0F172A;
+      --muted: #526277;
+      --turf: #059669;
+      --turf-dark: #047857;
+      --turf-soft: #DFF7EE;
+      --turf-ink: #FFFFFF;
+      --clay: #1D4ED8;
+      --clay-soft: #E0ECFF;
+      --clay-ink: #FFFFFF;
+      --gold: #0E7490;
+      --gold-soft: #DCF3F8;
+      --danger: #BE123C;
+      --danger-soft: #FFE4EA;
+      --shadow: 0 3px 12px rgba(15, 31, 53, 0.06);
+      --team-bar: linear-gradient(90deg, #1D4ED8, #0D9488);
+      --racket-bar: linear-gradient(90deg, #059669, #0284C7);
+    }
+
+    /* Midnight Night-Match theme (Dark theme) */
+    html[data-theme="dark"] {
+      --bg: #0A1220;
+      --bg-grad: radial-gradient(circle at 18% 0%, #112B40 0%, #0A1220 48%, #091820 100%);
+      --hero-grad: linear-gradient(125deg, #0F233D 0%, #123850 55%, #0D4444 100%);
+      --header-bg: #08101C;
+      --surface: #131E30;
+      --surface-soft: #1B2940;
+      --border: #253652;
+      --ink: #F1F5F9;
+      --muted: #94A8BF;
+      --turf: #10B981;
+      --turf-dark: #34D399;
+      --turf-soft: rgba(16, 185, 129, 0.16);
+      --turf-ink: #042117;
+      --clay: #60A5FA;
+      --clay-soft: rgba(96, 165, 250, 0.16);
+      --clay-ink: #071A36;
+      --gold: #38BDF8;
+      --gold-soft: rgba(56, 189, 248, 0.15);
+      --danger: #FB7185;
+      --danger-soft: rgba(251, 113, 133, 0.16);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --team-bar: linear-gradient(90deg, #3B82F6, #14B8A6);
+      --racket-bar: linear-gradient(90deg, #10B981, #38BDF8);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .soft-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .input {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .input::placeholder { color: var(--muted); opacity: 0.78; }
+    .input:focus {
+      outline: none;
+      border-color: var(--clay);
+      box-shadow: 0 0 0 3px var(--clay-soft);
+    }
+
+    .btn-turf {
+      background: linear-gradient(135deg, var(--turf-dark), var(--turf));
+      color: var(--turf-ink);
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+    html[data-theme="dark"] .btn-turf {
+      background: linear-gradient(135deg, #059669, #10B981);
+      color: #032016;
+    }
+    .btn-turf:hover { filter: brightness(1.08); }
+    .btn-turf:active { transform: scale(0.985); }
+
+    .btn-clay {
+      background: linear-gradient(135deg, #1E40AF, #2563EB);
+      color: #FFFFFF;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+    html[data-theme="dark"] .btn-clay {
+      background: linear-gradient(135deg, #3B82F6, #60A5FA);
+      color: #061830;
+    }
+    .btn-clay:hover { filter: brightness(1.08); }
+    .btn-clay:active { transform: scale(0.985); }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-ghost:hover {
+      background: var(--surface-soft);
+      border-color: var(--muted);
+    }
+
+    .hero-band {
+      background: var(--hero-grad);
+      color: #FFFFFF;
+      box-shadow: 0 8px 26px rgba(13, 31, 53, 0.18);
+    }
+
+    .portal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(13, 31, 53, 0.1);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .portal-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(13, 31, 53, 0.14);
+    }
+    .portal-host:hover { border-color: var(--clay); }
+    .portal-join:hover { border-color: var(--turf); }
+
+    .sport-bar-team { background: var(--team-bar); }
+    .sport-bar-racket { background: var(--racket-bar); }
+
+    .badge-turf { background: var(--turf-soft); color: var(--turf); }
+    .badge-clay { background: var(--clay-soft); color: var(--clay); }
+    .badge-gold { background: var(--gold-soft); color: var(--gold); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-soft { background: var(--surface-soft); color: var(--muted); }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.18s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Deep Midnight Navy Header -->
+  <header class="sticky top-0 z-20 border-b" style="background: var(--header-bg); border-color: rgba(255,255,255,0.1); color: #FFFFFF;">
+    <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <button type="button" id="brand-btn" class="flex items-center gap-2.5 text-left focus:outline-none">
+        <span class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, #059669, #0EA5A4); color: #FFFFFF;">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <circle cx="12" cy="12" r="2.6"></circle>
+          </svg>
+        </span>
+        <span class="font-bold text-lg tracking-tight text-white">TurfSquad</span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="theme-toggle" class="px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); color: #FFFFFF;" aria-label="Switch theme">
+          <span id="theme-icon" class="flex items-center"></span>
+          <span id="theme-label">Dark</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-4xl mx-auto px-4 py-6 sm:py-8 space-y-6">
+
+    <!-- Stylish Navy-to-Teal Hero Band + Dual Portals -->
+    <section class="space-y-4">
+      <div class="hero-band rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="space-y-1.5 max-w-2xl">
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight leading-tight text-white">
+            Turf Sports &amp; Player Finder
+          </h1>
+          <p class="text-sm sm:text-base" style="color: #C7D8E8;">
+            Check how many players each sport needs, then host a game or join one.
+          </p>
+        </div>
+
+        <!-- Coordinated 2-Portal Switcher Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" id="portal-host-card" class="portal-card portal-host rounded-xl p-4 text-left flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, #1E40AF, #3B82F6); color: #FFFFFF;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              </span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold uppercase tracking-wide" style="color: var(--clay);">Host Portal</div>
+                <div class="text-base font-bold leading-snug" style="color: var(--ink);">Need Players</div>
+                <div class="text-xs mt-0.5 truncate" style="color: var(--muted);" id="host-sub-stat">Post your turf slot</div>
+              </div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: var(--clay);" class="shrink-0"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+
+          <button type="button" id="portal-join-card" class="portal-card portal-join rounded-xl p-4 text-left flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, #047857, #10B981); color: #FFFFFF;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              </span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold uppercase tracking-wide" style="color: var(--turf);">Player Portal</div>
+                <div class="text-base font-bold leading-snug" style="color: var(--ink);">Join a Party</div>
+                <div class="text-xs mt-0.5 truncate" style="color: var(--muted);" id="join-sub-stat">Browse open games</div>
+              </div>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color: var(--turf);" class="shrink-0"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Clean Segmented View Switch -->
+      <nav aria-label="Views" class="flex items-center gap-1.5 p-1.5 rounded-xl soft-box overflow-x-auto no-scrollbar">
+        <button type="button" data-tab="sports" class="tab-btn flex-1 px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition">
+          Sports Guide
+        </button>
+        <button type="button" data-tab="host" class="tab-btn flex-1 px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition flex items-center justify-center gap-1.5">
+          <span>Need Players</span>
+          <span id="host-badge" class="hidden px-1.5 py-0.5 rounded-full text-xs font-bold badge-clay tabular-nums">0</span>
+        </button>
+        <button type="button" data-tab="join" class="tab-btn flex-1 px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition flex items-center justify-center gap-1.5">
+          <span>Join a Party</span>
+          <span id="join-badge" class="px-1.5 py-0.5 rounded-full text-xs font-bold badge-turf tabular-nums">0</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- Dynamic View Outlet -->
+    <div id="view-root"></div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="max-w-4xl mx-auto px-4 py-6 mt-4 border-t border-[var(--border)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs" style="color: var(--muted);">
+    <span>Saved locally in this browser so you can test hosting and joining together.</span>
+    <button type="button" id="reset-btn" class="font-semibold underline hover:opacity-80" style="color: var(--ink);">Reset sample data</button>
+  </footer>
+
+  <!-- Simple Join Modal -->
+  <div id="modal" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
+    <div id="modal-bg" class="absolute inset-0 bg-black/45"></div>
+    <div id="modal-box" class="relative w-full sm:max-w-md card rounded-t-2xl sm:rounded-2xl p-5 fade-up"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold shadow-lg transition-opacity" style="background: var(--ink); color: var(--bg);"></div>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /* ------------------------------------------------------------
+       Helpers
+    ------------------------------------------------------------ */
+    const esc = (v) => String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    const uid = (p) => p + "_" + Math.random().toString(36).slice(2, 8);
+    const inr = (n) => "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN");
+
+    function dateOffset(days) {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function prettyDate(iso) {
+      if (iso === dateOffset(0)) return "Today";
+      if (iso === dateOffset(1)) return "Tomorrow";
+      const [y, m, d] = (iso || "").split("-").map(Number);
+      if (!y) return iso;
+      return new Date(y, m - 1, d).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+    }
+
+    function prettyTime(hhmm) {
+      if (!hhmm || !hhmm.includes(":")) return hhmm || "";
+      let [h, m] = hhmm.split(":").map(Number);
+      const ap = h >= 12 ? "PM" : "AM";
+      h = h % 12 || 12;
+      return `${h}:${String(m).padStart(2, "0")} ${ap}`;
+    }
+
+    /* ------------------------------------------------------------
+       Clean Sports Player Requirements Data (16 Turf & Court Sports)
+    ------------------------------------------------------------ */
+    const SPORTS = [
+      {
+        id: "cricket", name: "Cricket (Box / Turf)", short: "Cricket", group: "Team",
+        formats: [
+          { id: "6v6", label: "6v6 Box", perTeam: 6, total: 12, min: 10, subs: 2 },
+          { id: "7v7", label: "7v7 Box", perTeam: 7, total: 14, min: 12, subs: 2 },
+          { id: "8v8", label: "8v8 Turf", perTeam: 8, total: 16, min: 14, subs: 2 },
+          { id: "11v11", label: "11v11 Ground", perTeam: 11, total: 22, min: 18, subs: 4 }
+        ],
+        roles: ["Batter", "Fast Bowler", "Spinner", "All-Rounder", "Wicketkeeper"],
+        note: "Tennis ball & enclosed net. Bring turf shoes and 2–3 balls."
+      },
+      {
+        id: "football", name: "Football (Turf)", short: "Football", group: "Team",
+        formats: [
+          { id: "5v5", label: "5v5 Turf", perTeam: 5, total: 10, min: 8, subs: 2 },
+          { id: "7v7", label: "7v7 Turf", perTeam: 7, total: 14, min: 12, subs: 4 },
+          { id: "9v9", label: "9v9 Turf", perTeam: 9, total: 18, min: 14, subs: 4 },
+          { id: "11v11", label: "11v11 Pitch", perTeam: 11, total: 22, min: 18, subs: 6 }
+        ],
+        roles: ["Goalkeeper", "Defender", "Midfielder", "Forward"],
+        note: "Use TF turf studs (no metal). Confirm 2 goalkeepers early."
+      },
+      {
+        id: "badminton-singles", name: "Badminton — Singles", short: "Badminton 1v1", group: "Racket",
+        formats: [
+          { id: "1v1", label: "1v1 Singles", perTeam: 1, total: 2, min: 2, subs: 1 }
+        ],
+        roles: ["Singles Player"],
+        note: "Non-marking shoes required. Narrow inner court lines."
+      },
+      {
+        id: "badminton-doubles", name: "Badminton — Doubles", short: "Badminton 2v2", group: "Racket",
+        formats: [
+          { id: "2v2", label: "2v2 Doubles", perTeam: 2, total: 4, min: 4, subs: 2 }
+        ],
+        roles: ["Front-Court Net", "Rear-Court Smash"],
+        note: "Full outer court width. +2 players makes a great 1-hr rotation."
+      },
+      {
+        id: "pickleball-singles", name: "Pickleball — Singles", short: "Pickleball 1v1", group: "Racket",
+        formats: [
+          { id: "1v1", label: "1v1 Singles", perTeam: 1, total: 2, min: 2, subs: 1 }
+        ],
+        roles: ["All-Court Player"],
+        note: "Fast games to 11. Paddles and perforated balls needed."
+      },
+      {
+        id: "pickleball-doubles", name: "Pickleball — Doubles", short: "Pickleball 2v2", group: "Racket",
+        formats: [
+          { id: "2v2", label: "2v2 Doubles", perTeam: 2, total: 4, min: 4, subs: 2 }
+        ],
+        roles: ["Left-side Forehand", "Right-side Reset"],
+        note: "Beginner-friendly and super social on 44 × 20 ft courts."
+      },
+      {
+        id: "volleyball", name: "Volleyball", short: "Volleyball", group: "Team",
+        formats: [
+          { id: "6v6", label: "6v6 Full", perTeam: 6, total: 12, min: 10, subs: 2 },
+          { id: "4v4", label: "4v4 Turf", perTeam: 4, total: 8, min: 6, subs: 2 },
+          { id: "2v2", label: "2v2 Sand", perTeam: 2, total: 4, min: 4, subs: 0 }
+        ],
+        roles: ["Setter", "Hitter", "Middle Blocker", "Libero"],
+        note: "Assign at least 1 Setter per side for smoother rallies."
+      },
+      {
+        id: "basketball", name: "Basketball", short: "Basketball", group: "Team",
+        formats: [
+          { id: "3v3", label: "3v3 Half-Court", perTeam: 3, total: 6, min: 6, subs: 3 },
+          { id: "5v5", label: "5v5 Full-Court", perTeam: 5, total: 10, min: 8, subs: 4 }
+        ],
+        roles: ["Guard", "Wing / Forward", "Center / Big"],
+        note: "Bring light & dark tees plus a Size 7 ball."
+      },
+      {
+        id: "padel", name: "Padel — Doubles", short: "Padel 2v2", group: "Racket",
+        formats: [
+          { id: "2v2", label: "2v2 Glass Court", perTeam: 2, total: 4, min: 4, subs: 0 }
+        ],
+        roles: ["Right-side (Drive)", "Left-side (Reves)"],
+        note: "Always played 2v2 inside glass walls. Rackets often rentable."
+      },
+      {
+        id: "tennis", name: "Tennis", short: "Tennis", group: "Racket",
+        formats: [
+          { id: "1v1", label: "1v1 Singles", perTeam: 1, total: 2, min: 2, subs: 0 },
+          { id: "2v2", label: "2v2 Doubles", perTeam: 2, total: 4, min: 4, subs: 0 }
+        ],
+        roles: ["Baseliner", "Net Volleyer"],
+        note: "Match skill levels for longer, more fun rallies."
+      },
+      {
+        id: "table-tennis", name: "Table Tennis", short: "Table Tennis", group: "Racket",
+        formats: [
+          { id: "1v1", label: "1v1 Singles", perTeam: 1, total: 2, min: 2, subs: 2 },
+          { id: "2v2", label: "2v2 Doubles", perTeam: 2, total: 4, min: 4, subs: 2 }
+        ],
+        roles: ["Attacker", "Blocker / All-Rounder"],
+        note: "Indoor non-marking shoes and 40+ mm 3-star balls."
+      },
+      {
+        id: "futsal", name: "Futsal (5v5)", short: "Futsal", group: "Team",
+        formats: [
+          { id: "5v5", label: "5v5 Court", perTeam: 5, total: 10, min: 8, subs: 4 }
+        ],
+        roles: ["Goalkeeper", "Fixo (Defender)", "Ala (Winger)", "Pivot"],
+        note: "Flat-sole shoes only and low-bounce Size 4 ball."
+      },
+      {
+        id: "kabaddi", name: "Kabaddi (Turf / Mat)", short: "Kabaddi", group: "Team",
+        formats: [
+          { id: "7v7", label: "7v7 Standard", perTeam: 7, total: 14, min: 10, subs: 4 }
+        ],
+        roles: ["Raider", "Corner Defender", "Cover", "All-Rounder"],
+        note: "Mix agile raiders with steady corner defenders."
+      },
+      {
+        id: "frisbee", name: "Ultimate Frisbee", short: "Frisbee", group: "Team",
+        formats: [
+          { id: "5v5", label: "5v5 Turf", perTeam: 5, total: 10, min: 8, subs: 4 },
+          { id: "7v7", label: "7v7 Field", perTeam: 7, total: 14, min: 12, subs: 6 }
+        ],
+        roles: ["Handler", "Cutter", "Deep Threat"],
+        note: "Beginner-friendly, non-contact, mixed-gender sport."
+      },
+      {
+        id: "squash", name: "Squash — Singles", short: "Squash", group: "Racket",
+        formats: [
+          { id: "1v1", label: "1v1 Singles", perTeam: 1, total: 2, min: 2, subs: 1 }
+        ],
+        roles: ["All-Court Player"],
+        note: "Protective eyewear & non-marking shoes recommended."
+      },
+      {
+        id: "throwball", name: "Throwball", short: "Throwball", group: "Team",
+        formats: [
+          { id: "7v7", label: "7v7 Court", perTeam: 7, total: 14, min: 12, subs: 2 },
+          { id: "9v9", label: "9v9 Standard", perTeam: 9, total: 18, min: 14, subs: 4 }
+        ],
+        roles: ["Front-row", "Back-row", "Server"],
+        note: "Easy to learn for office & weekend group bookings."
+      }
+    ];
+
+    const getSport = (id) => SPORTS.find(s => s.id === id) || SPORTS[0];
+    const getFormat = (sport, fid) => sport.formats.find(f => f.id === fid) || sport.formats[0];
+
+    /* ------------------------------------------------------------
+       State & Sample Seed Data
+    ------------------------------------------------------------ */
+    const STORE_KEY = "turfsquad_simple_v2";
+
+    function seed() {
+      return {
+        theme: "light",
+        userName: "Aarav Mehta",
+        games: [
+          {
+            id: "g1", mine: true, sportId: "football", formatId: "7v7",
+            title: "Evening 7v7 Football", place: "Kickoff Arena, Indiranagar",
+            date: dateOffset(0), time: "20:00", fee: 260, total: 14, have: 11,
+            needRoles: "1 Goalkeeper, 2 Midfielders", mode: "approval",
+            requests: [
+              { id: "r1", name: "Rohan Kulkarni", role: "Goalkeeper", status: "pending" },
+              { id: "r2", name: "Tanvi Deshmukh", role: "Midfielder", status: "pending" }
+            ],
+            joinedByMe: false, myStatus: null, myRole: null
+          },
+          {
+            id: "g2", mine: true, sportId: "badminton-doubles", formatId: "2v2",
+            title: "Morning Badminton Doubles", place: "SmashBox Courts, Koramangala",
+            date: dateOffset(1), time: "07:00", fee: 180, total: 4, have: 3,
+            needRoles: "1 Rear-Court Smash", mode: "instant",
+            requests: [],
+            joinedByMe: false, myStatus: null, myRole: null
+          },
+          {
+            id: "g3", mine: false, sportId: "cricket", formatId: "7v7",
+            title: "Night Box Cricket (8 Overs)", place: "TurfXpress, Bandra West",
+            date: dateOffset(0), time: "21:00", fee: 220, total: 14, have: 12,
+            needRoles: "1 Fast Bowler, 1 All-Rounder", mode: "instant",
+            requests: [], joinedByMe: false, myStatus: null, myRole: null
+          },
+          {
+            id: "g4", mine: false, sportId: "badminton-singles", formatId: "1v1",
+            title: "Singles Friendly Match", place: "ShuttleHub, HSR Layout",
+            date: dateOffset(0), time: "18:30", fee: 200, total: 2, have: 1,
+            needRoles: "1 Singles Player", mode: "instant",
+            requests: [], joinedByMe: false, myStatus: null, myRole: null
+          },
+          {
+            id: "g5", mine: false, sportId: "pickleball-doubles", formatId: "2v2",
+            title: "Sunset Pickleball 2v2", place: "CourtSide, Koregaon Park",
+            date: dateOffset(1), time: "18:00", fee: 250, total: 4, have: 2,
+            needRoles: "Any Role", mode: "approval",
+            requests: [], joinedByMe: false, myStatus: null, myRole: null
+          },
+          {
+            id: "g6", mine: false, sportId: "basketball", formatId: "3v3",
+            title: "3v3 Half-Court Run", place: "HoopYard, Jubilee Hills",
+            date: dateOffset(1), time: "19:30", fee: 150, total: 6, have: 5,
+            needRoles: "1 Guard", mode: "instant",
+            requests: [], joinedByMe: false, myStatus: null, myRole: null
+          },
+          {
+            id: "g7", mine: false, sportId: "volleyball", formatId: "6v6",
+            title: "Evening Volleyball 6v6", place: "NetZone, Adyar",
+            date: dateOffset(3), time: "18:00", fee: 140, total: 12, have: 9,
+            needRoles: "1 Setter, 2 Hitters", mode: "instant",
+            requests: [], joinedByMe: false, myStatus: null, myRole: null
+          },
+          {
+            id: "g8", mine: false, sportId: "padel", formatId: "2v2",
+            title: "Morning Padel Doubles", place: "PadelClub, Powai",
+            date: dateOffset(1), time: "08:00", fee: 550, total: 4, have: 3,
+            needRoles: "1 Left-side (Reves)", mode: "approval",
+            requests: [], joinedByMe: false, myStatus: null, myRole: null
+          }
+        ]
+      };
+    }
+
+    function load() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORE_KEY));
+        return (s && Array.isArray(s.games)) ? s : seed();
+      } catch { return seed(); }
+    }
+    function save() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    let state = load();
+
+    const ui = {
+      tab: "sports", // sports | host | join
+      sportGroup: "All",
+      sportSearch: "",
+      joinSport: "All",
+      joinSearch: "",
+      draft: {
+        sportId: "football",
+        formatId: "7v7",
+        title: "",
+        place: "",
+        date: dateOffset(0),
+        time: "20:00",
+        total: 14,
+        have: 10,
+        fee: 250,
+        needRoles: "",
+        mode: "approval"
+      }
+    };
+
+    function applyTheme() {
+      const t = state.theme === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+      document.getElementById("theme-icon").innerHTML = t === "dark"
+        ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>`
+        : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+      document.getElementById("theme-label").textContent = t === "dark" ? "Light" : "Dark";
+    }
+
+    let toastTimer = null;
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      el.style.opacity = "1";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.style.opacity = "0";
+        setTimeout(() => el.classList.add("hidden"), 250);
+      }, 2600);
+    }
+
+    function syncDraftSport(sportId, formatId) {
+      const s = getSport(sportId);
+      const f = getFormat(s, formatId);
+      ui.draft.sportId = s.id;
+      ui.draft.formatId = f.id;
+      ui.draft.total = f.total;
+      ui.draft.have = Math.max(1, f.total - Math.min(2, Math.max(1, Math.floor(f.total / 4))));
+    }
+
+    function openGames() {
+      return state.games.filter(g => g.total - g.have > 0);
+    }
+    function pendingRequestsCount() {
+      return state.games.filter(g => g.mine).reduce((sum, g) => sum + (g.requests || []).filter(r => r.status === "pending").length, 0);
+    }
+
+    function setTab(tab, opts = {}) {
+      ui.tab = tab;
+      if (opts.draftSportId) syncDraftSport(opts.draftSportId, opts.draftFormatId);
+      if (opts.joinSport) ui.joinSport = opts.joinSport;
+      render();
+    }
+
+    /* ------------------------------------------------------------
+       Render Header Stats & Active Tabs
+    ------------------------------------------------------------ */
+    function renderChrome() {
+      const pend = pendingRequestsCount();
+      const open = openGames();
+      const spots = open.reduce((s, g) => s + (g.total - g.have), 0);
+
+      const hb = document.getElementById("host-badge");
+      if (pend > 0) { hb.textContent = pend; hb.classList.remove("hidden"); } else hb.classList.add("hidden");
+      document.getElementById("join-badge").textContent = open.length;
+
+      document.getElementById("host-sub-stat").textContent = pend > 0
+        ? `${pend} pending request${pend === 1 ? "" : "s"} to review`
+        : `${state.games.filter(g => g.mine).length} active hosted game${state.games.filter(g => g.mine).length === 1 ? "" : "s"}`;
+      document.getElementById("join-sub-stat").textContent = `${open.length} open game${open.length === 1 ? "" : "s"} · ${spots} spots left`;
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.getAttribute("data-tab") === ui.tab;
+        btn.style.background = active ? "var(--surface)" : "transparent";
+        btn.style.color = active ? "var(--ink)" : "var(--muted)";
+        btn.style.boxShadow = active ? "var(--shadow)" : "none";
+      });
+    }
+
+    /* ------------------------------------------------------------
+       View 1: Simple Sports Player Requirements Guide
+    ------------------------------------------------------------ */
+    function renderSports() {
+      const q = ui.sportSearch.trim().toLowerCase();
+      const list = SPORTS.filter(s => {
+        if (ui.sportGroup !== "All" && s.group !== ui.sportGroup) return false;
+        if (!q) return true;
+        return `${s.name} ${s.note} ${s.roles.join(" ")} ${s.formats.map(f => f.label).join(" ")}`.toLowerCase().includes(q);
+      });
+
+      return `
+        <div class="space-y-4 fade-up">
+          <!-- Simple Search & Group Pills -->
+          <div class="flex flex-col sm:flex-row gap-2.5 sm:items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              ${["All", "Team", "Racket"].map(g => `
+                <button type="button" data-group="${g}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${ui.sportGroup === g ? "btn-turf" : "btn-ghost"}">${g === "All" ? "All Sports" : g}</button>
+              `).join("")}
+            </div>
+            <input id="sport-search" type="search" value="${esc(ui.sportSearch)}" placeholder="Search sport or role..." class="input w-full sm:w-64 px-3.5 py-2 rounded-full text-sm" />
+          </div>
+
+          <!-- Clean List of Sport Cards -->
+          <div class="grid sm:grid-cols-2 gap-3">
+            ${list.length === 0 ? `
+              <div class="sm:col-span-2 card rounded-2xl p-8 text-center text-sm" style="color: var(--muted);">
+                No sports matched "${esc(ui.sportSearch)}".
+              </div>
+            ` : list.map(s => {
+              const primary = s.formats[0];
+              const openCnt = openGames().filter(g => g.sportId === s.id).length;
+              return `
+                <article class="card rounded-2xl overflow-hidden flex flex-col">
+                  <div class="h-1 ${s.group === "Team" ? "sport-bar-team" : "sport-bar-racket"}"></div>
+                  <div class="p-4 flex-1 flex flex-col gap-3">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <h2 class="font-bold text-base leading-snug">${esc(s.name)}</h2>
+                        </div>
+                        <div class="text-xs mt-0.5" style="color: var(--muted);">${esc(s.note)}</div>
+                      </div>
+                      ${openCnt > 0 ? `<span class="shrink-0 px-2 py-0.5 rounded-full text-xs font-semibold badge-turf tabular-nums">${openCnt} open</span>` : `<span class="shrink-0 px-2 py-0.5 rounded-full text-xs font-medium ${s.group === "Team" ? "badge-clay" : "badge-gold"}">${esc(s.group)}</span>`}
+                    </div>
+
+                    <!-- Format Player Counts -->
+                    <div class="flex flex-wrap gap-1.5">
+                      ${s.formats.map(f => `
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-semibold soft-box tabular-nums">
+                          ${esc(f.label)}: <span style="color: var(--turf);">${f.total}</span>
+                          <span class="font-normal" style="color: var(--muted);">(min ${f.min}${f.subs ? `, +${f.subs}` : ""})</span>
+                        </span>
+                      `).join("")}
+                    </div>
+
+                    <div class="text-xs" style="color: var(--muted);">
+                      <strong style="color: var(--ink);">Roles:</strong> ${esc(s.roles.join(", "))}
+                    </div>
+
+                    <div class="mt-auto pt-2 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs font-semibold">
+                      <span class="tabular-nums" style="color: var(--muted);">${primary.perTeam}v${primary.perTeam} standard</span>
+                      <div class="flex items-center gap-3">
+                        <button type="button" data-quick-host="${s.id}" class="hover:underline" style="color: var(--clay);">Need Players</button>
+                        <button type="button" data-quick-join="${s.id}" class="hover:underline" style="color: var(--turf);">Join Party →</button>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ------------------------------------------------------------
+       View 2: Host Portal — "Need Players"
+    ------------------------------------------------------------ */
+    function renderHost() {
+      const d = ui.draft;
+      const s = getSport(d.sportId);
+      const f = getFormat(s, d.formatId);
+      const need = Math.max(0, d.total - d.have);
+      const myGames = state.games.filter(g => g.mine);
+
+      return `
+        <div class="space-y-6 fade-up">
+          <!-- Simple Post Form -->
+          <form id="host-form" class="card rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-lg font-bold">Post a Player Need</h2>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold badge-clay tabular-nums">Need ${need} player${need === 1 ? "" : "s"}</span>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <label class="block text-xs font-semibold space-y-1">
+                <span>Sport</span>
+                <select id="hf-sport" class="input w-full px-3 py-2.5 rounded-xl text-sm">
+                  ${SPORTS.map(sp => `<option value="${sp.id}" ${sp.id === d.sportId ? "selected" : ""}>${esc(sp.name)}</option>`).join("")}
+                </select>
+              </label>
+              <label class="block text-xs font-semibold space-y-1">
+                <span>Format</span>
+                <select id="hf-format" class="input w-full px-3 py-2.5 rounded-xl text-sm">
+                  ${s.formats.map(fm => `<option value="${fm.id}" ${fm.id === d.formatId ? "selected" : ""}>${esc(fm.label)} (${fm.total} total)</option>`).join("")}
+                </select>
+              </label>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <label class="block text-xs font-semibold space-y-1">
+                <span>Turf / Area *</span>
+                <input id="hf-place" type="text" required value="${esc(d.place)}" placeholder="e.g. PlayArena, Sarjapur" class="input w-full px-3 py-2.5 rounded-xl text-sm" />
+              </label>
+              <label class="block text-xs font-semibold space-y-1">
+                <span>Game Title (optional)</span>
+                <input id="hf-title" type="text" value="${esc(d.title)}" placeholder="e.g. Friday ${esc(f.label)} Match" class="input w-full px-3 py-2.5 rounded-xl text-sm" />
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <label class="block text-xs font-semibold space-y-1">
+                <span>Date</span>
+                <input id="hf-date" type="date" value="${esc(d.date)}" class="input w-full px-3 py-2 rounded-xl text-sm" />
+              </label>
+              <label class="block text-xs font-semibold space-y-1">
+                <span>Time</span>
+                <input id="hf-time" type="time" value="${esc(d.time)}" class="input w-full px-3 py-2 rounded-xl text-sm" />
+              </label>
+              <label class="block text-xs font-semibold space-y-1">
+                <span>Have / Total</span>
+                <div class="flex items-center gap-1.5">
+                  <input id="hf-have" type="number" min="1" max="30" value="${d.have}" class="input w-full px-2.5 py-2 rounded-xl text-sm tabular-nums" />
+                  <span style="color: var(--muted);">/</span>
+                  <input id="hf-total" type="number" min="2" max="30" value="${d.total}" class="input w-full px-2.5 py-2 rounded-xl text-sm tabular-nums" />
+                </div>
+              </label>
+              <label class="block text-xs font-semibold space-y-1">
+                <span>Fee / Player (₹)</span>
+                <input id="hf-fee" type="number" min="0" step="10" value="${d.fee}" class="input w-full px-3 py-2 rounded-xl text-sm tabular-nums" />
+              </label>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3">
+              <label class="block text-xs font-semibold space-y-1">
+                <span>Roles Needed (optional)</span>
+                <input id="hf-roles" type="text" value="${esc(d.needRoles)}" placeholder="e.g. ${esc(s.roles.slice(0, 2).join(", "))}" class="input w-full px-3 py-2.5 rounded-xl text-sm" />
+              </label>
+              <label class="block text-xs font-semibold space-y-1">
+                <span>How Players Join</span>
+                <select id="hf-mode" class="input w-full px-3 py-2.5 rounded-xl text-sm">
+                  <option value="approval" ${d.mode === "approval" ? "selected" : ""}>I approve requests first</option>
+                  <option value="instant" ${d.mode === "instant" ? "selected" : ""}>Instant join (auto-confirm)</option>
+                </select>
+              </label>
+            </div>
+
+            <button type="submit" class="w-full btn-clay py-2.5 rounded-xl text-sm font-bold">
+              Post Live to Join a Party →
+            </button>
+          </form>
+
+          <!-- My Hosted Games -->
+          <section class="space-y-3">
+            <h2 class="text-base font-bold">Your Hosted Games (${myGames.length})</h2>
+            ${myGames.length === 0 ? `
+              <div class="card rounded-2xl p-6 text-center text-sm" style="color: var(--muted);">No hosted games yet. Post one above!</div>
+            ` : myGames.map(g => {
+              const sp = getSport(g.sportId);
+              const fm = getFormat(sp, g.formatId);
+              const left = Math.max(0, g.total - g.have);
+              const pend = (g.requests || []).filter(r => r.status === "pending");
+              return `
+                <article class="card rounded-2xl p-4 space-y-3">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-full text-xs font-semibold badge-turf">${esc(sp.short)} · ${esc(fm.id)}</span>
+                        <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${left === 0 ? "badge-soft" : "badge-clay"} tabular-nums">
+                          ${left === 0 ? "Full" : `Need ${left}`}
+                        </span>
+                      </div>
+                      <h3 class="font-bold text-base mt-1">${esc(g.title)}</h3>
+                      <div class="text-xs" style="color: var(--muted);">${esc(g.place)} · ${esc(prettyDate(g.date))} ${esc(prettyTime(g.time))} · ${inr(g.fee)}/player</div>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" data-add-friend="${g.id}" class="btn-ghost px-3 py-1.5 rounded-lg text-xs font-semibold">+1 Friend</button>
+                      <button type="button" data-del-game="${g.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold badge-danger">Delete</button>
+                    </div>
+                  </div>
+
+                  <!-- Simple Fill Bar -->
+                  <div class="flex items-center gap-3 text-xs">
+                    <div class="flex-1 h-2 rounded-full overflow-hidden" style="background: var(--surface-soft);">
+                      <div class="h-full rounded-full transition-all" style="width:${Math.min(100, Math.round((g.have / Math.max(1, g.total)) * 100))}%; background:${left === 0 ? "var(--turf)" : "var(--clay)"};"></div>
+                    </div>
+                    <span class="font-semibold tabular-nums" style="color: var(--muted);">${g.have}/${g.total} confirmed</span>
+                  </div>
+
+                  <!-- Pending Requests -->
+                  ${pend.length > 0 ? `
+                    <div class="space-y-2 pt-1">
+                      <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--clay);">Pending Requests (${pend.length})</div>
+                      ${pend.map(r => `
+                        <div class="soft-box rounded-xl px-3 py-2.5 flex items-center justify-between gap-2 text-sm">
+                          <div class="min-w-0">
+                            <span class="font-semibold">${esc(r.name)}</span>
+                            <span class="text-xs ml-1.5" style="color: var(--muted);">· ${esc(r.role)}</span>
+                          </div>
+                          <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" data-approve="${g.id}:${r.id}" class="btn-turf px-3 py-1 rounded-lg text-xs font-semibold">Approve</button>
+                            <button type="button" data-decline="${g.id}:${r.id}" class="btn-ghost px-2.5 py-1 rounded-lg text-xs font-semibold">Decline</button>
+                          </div>
+                        </div>
+                      `).join("")}
+                    </div>
+                  ` : ""}
+                </article>
+              `;
+            }).join("")}
+          </section>
+        </div>
+      `;
+    }
+
+    /* ------------------------------------------------------------
+       View 3: Player Portal — "Join a Party"
+    ------------------------------------------------------------ */
+    function renderJoin() {
+      const quickIds = ["All", "cricket", "football", "badminton-singles", "badminton-doubles", "pickleball-doubles", "basketball", "volleyball", "padel"];
+      const q = ui.joinSearch.trim().toLowerCase();
+
+      const list = state.games.filter(g => {
+        if (ui.joinSport !== "All" && g.sportId !== ui.joinSport) return false;
+        if (!q) return true;
+        const sp = getSport(g.sportId);
+        return `${g.title} ${g.place} ${sp.name} ${g.needRoles}`.toLowerCase().includes(q);
+      });
+
+      return `
+        <div class="space-y-4 fade-up">
+          <div class="flex flex-col sm:flex-row gap-2.5 sm:items-center justify-between">
+            <input id="join-search" type="search" value="${esc(ui.joinSearch)}" placeholder="Search turf, area, sport, or role..." class="input w-full sm:w-72 px-3.5 py-2 rounded-full text-sm" />
+            <div class="text-xs font-semibold tabular-nums" style="color: var(--muted);">${list.filter(g => g.total - g.have > 0).length} open parties available</div>
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            ${quickIds.map(id => {
+              const label = id === "All" ? "All" : getSport(id).short;
+              return `<button type="button" data-jsport="${id}" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition ${ui.joinSport === id ? "btn-turf" : "btn-ghost"}">${esc(label)}</button>`;
+            }).join("")}
+          </div>
+
+          <div class="space-y-3">
+            ${list.length === 0 ? `
+              <div class="card rounded-2xl p-8 text-center text-sm" style="color: var(--muted);">No games found. Try clearing your filter!</div>
+            ` : list.map(g => {
+              const sp = getSport(g.sportId);
+              const fm = getFormat(sp, g.formatId);
+              const left = Math.max(0, g.total - g.have);
+              return `
+                <article class="card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="space-y-1.5 min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded-full text-xs font-semibold badge-soft">${esc(sp.short)} · ${esc(fm.id)}</span>
+                      <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${left === 0 ? "badge-soft" : left <= 2 ? "badge-danger" : "badge-gold"} tabular-nums">
+                        ${left === 0 ? "Full" : `${left} spot${left === 1 ? "" : "s"} left`}
+                      </span>
+                      ${g.mine ? `<span class="px-2 py-0.5 rounded-full text-xs font-semibold badge-clay">Your Post</span>` : ""}
+                    </div>
+                    <h3 class="font-bold text-base truncate">${esc(g.title)}</h3>
+                    <div class="text-xs" style="color: var(--muted);">
+                      ${esc(g.place)} · ${esc(prettyDate(g.date))} at ${esc(prettyTime(g.time))}
+                    </div>
+                    ${g.needRoles && left > 0 ? `<div class="text-xs"><strong style="color: var(--ink);">Needs:</strong> <span style="color: var(--muted);">${esc(g.needRoles)}</span></div>` : ""}
+                  </div>
+
+                  <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[var(--border)]">
+                    <div class="text-sm font-bold tabular-nums">${inr(g.fee)} <span class="text-xs font-normal" style="color: var(--muted);">/ player</span></div>
+                    ${g.mine ? `
+                      <button type="button" data-go-manage class="btn-ghost px-3.5 py-2 rounded-xl text-xs font-semibold">Manage</button>
+                    ` : g.joinedByMe ? `
+                      <button type="button" data-leave="${g.id}" class="px-3.5 py-2 rounded-xl text-xs font-semibold badge-turf">Joined ✓ · Leave</button>
+                    ` : g.myStatus === "pending" ? `
+                      <button type="button" data-cancel="${g.id}" class="px-3.5 py-2 rounded-xl text-xs font-semibold badge-gold">Pending · Cancel</button>
+                    ` : left > 0 ? `
+                      <button type="button" data-open-join="${g.id}" class="btn-turf px-4 py-2 rounded-xl text-xs font-bold">${g.mode === "instant" ? "Join Now" : "Request Slot"}</button>
+                    ` : `
+                      <span class="px-3.5 py-2 rounded-xl text-xs font-semibold badge-soft">Full</span>
+                    `}
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ------------------------------------------------------------
+       Simple Join Modal
+    ------------------------------------------------------------ */
+    function openJoinModal(gameId) {
+      const g = state.games.find(x => x.id === gameId);
+      if (!g) return;
+      const sp = getSport(g.sportId);
+      const modal = document.getElementById("modal");
+      const box = document.getElementById("modal-box");
+
+      box.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold">${g.mode === "instant" ? "Join Party" : "Request to Join"}</h3>
+              <p class="text-xs mt-0.5" style="color: var(--muted);">${esc(g.title)} · ${esc(prettyDate(g.date))} ${esc(prettyTime(g.time))} · ${inr(g.fee)}</p>
+            </div>
+            <button type="button" id="m-close" class="px-2 py-1 text-lg leading-none" style="color: var(--muted);" aria-label="Close">×</button>
+          </div>
+          <form id="m-join-form" class="space-y-3">
+            <label class="block text-xs font-semibold space-y-1">
+              <span>Your Name</span>
+              <input id="mj-name" type="text" required value="${esc(state.userName)}" class="input w-full px-3 py-2.5 rounded-xl text-sm" />
+            </label>
+            <label class="block text-xs font-semibold space-y-1">
+              <span>Preferred Role</span>
+              <select id="mj-role" class="input w-full px-3 py-2.5 rounded-xl text-sm">
+                ${sp.roles.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join("")}
+                <option value="Any Role">Any Role</option>
+              </select>
+            </label>
+            <div class="flex gap-2 pt-1">
+              <button type="button" id="m-cancel" class="btn-ghost px-4 py-2.5 rounded-xl text-sm font-semibold">Cancel</button>
+              <button type="submit" class="flex-1 btn-turf px-4 py-2.5 rounded-xl text-sm font-bold">
+                ${g.mode === "instant" ? "Confirm Slot" : "Send Request"}
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+      modal.classList.remove("hidden");
+
+      const close = () => modal.classList.add("hidden");
+      box.querySelector("#m-close").addEventListener("click", close);
+      box.querySelector("#m-cancel").addEventListener("click", close);
+      box.querySelector("#m-join-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = box.querySelector("#mj-name").value.trim();
+        const role = box.querySelector("#mj-role").value;
+        if (!name) return;
+        state.userName = name;
+        if (g.mode === "instant") {
+          g.have = Math.min(g.total, g.have + 1);
+          g.joinedByMe = true;
+          g.myStatus = "joined";
+          g.myRole = role;
+          toast(`You joined "${g.title}"!`);
+        } else {
+          g.myStatus = "pending";
+          g.myRole = role;
+          g.requests = g.requests || [];
+          g.requests.push({ id: uid("r"), name, role, status: "pending", isMe: true });
+          toast(`Request sent for "${g.title}"!`);
+        }
+        save();
+        close();
+        render();
+      });
+    }
+
+    /* ------------------------------------------------------------
+       Main Render & Event Bindings
+    ------------------------------------------------------------ */
+    function render() {
+      applyTheme();
+      renderChrome();
+      const root = document.getElementById("view-root");
+      if (ui.tab === "sports") root.innerHTML = renderSports();
+      else if (ui.tab === "host") root.innerHTML = renderHost();
+      else root.innerHTML = renderJoin();
+
+      // Sports events
+      root.querySelectorAll("[data-group]").forEach(b => b.addEventListener("click", () => { ui.sportGroup = b.getAttribute("data-group"); render(); }));
+      const ss = root.querySelector("#sport-search");
+      if (ss) ss.addEventListener("input", (e) => {
+        ui.sportSearch = e.target.value;
+        const p = e.target.selectionStart;
+        render();
+        const n = document.getElementById("sport-search");
+        if (n) { n.focus(); n.setSelectionRange(p, p); }
+      });
+      root.querySelectorAll("[data-quick-host]").forEach(b => b.addEventListener("click", () => setTab("host", { draftSportId: b.getAttribute("data-quick-host") })));
+      root.querySelectorAll("[data-quick-join]").forEach(b => b.addEventListener("click", () => setTab("join", { joinSport: b.getAttribute("data-quick-join") })));
+
+      // Host form events
+      const hf = root.querySelector("#host-form");
+      if (hf) {
+        const readDraft = () => {
+          ui.draft.place = hf.querySelector("#hf-place").value;
+          ui.draft.title = hf.querySelector("#hf-title").value;
+          ui.draft.date = hf.querySelector("#hf-date").value;
+          ui.draft.time = hf.querySelector("#hf-time").value;
+          ui.draft.have = Math.max(1, Number(hf.querySelector("#hf-have").value) || 1);
+          ui.draft.total = Math.max(2, Number(hf.querySelector("#hf-total").value) || 2);
+          ui.draft.fee = Math.max(0, Number(hf.querySelector("#hf-fee").value) || 0);
+          ui.draft.needRoles = hf.querySelector("#hf-roles").value;
+          ui.draft.mode = hf.querySelector("#hf-mode").value;
+        };
+        hf.querySelector("#hf-sport").addEventListener("change", (e) => { readDraft(); syncDraftSport(e.target.value); render(); });
+        hf.querySelector("#hf-format").addEventListener("change", (e) => { readDraft(); syncDraftSport(ui.draft.sportId, e.target.value); render(); });
+        hf.addEventListener("submit", (e) => {
+          e.preventDefault();
+          readDraft();
+          if (!ui.draft.place.trim()) return;
+          const sp = getSport(ui.draft.sportId);
+          const fm = getFormat(sp, ui.draft.formatId);
+          const total = Math.max(2, ui.draft.total);
+          const have = Math.min(total - 1, Math.max(1, ui.draft.have));
+          state.games.unshift({
+            id: uid("g"), mine: true,
+            sportId: sp.id, formatId: fm.id,
+            title: ui.draft.title.trim() || `${prettyDate(ui.draft.date)} ${sp.short} (${fm.id})`,
+            place: ui.draft.place.trim(),
+            date: ui.draft.date || dateOffset(0),
+            time: ui.draft.time || "20:00",
+            fee: ui.draft.fee,
+            total, have,
+            needRoles: ui.draft.needRoles.trim(),
+            mode: ui.draft.mode,
+            requests: [], joinedByMe: false, myStatus: null, myRole: null
+          });
+          ui.draft.title = "";
+          ui.draft.place = "";
+          ui.draft.needRoles = "";
+          save();
+          render();
+          toast("Game posted live in Join a Party!");
+        });
+      }
+
+      // Host game controls
+      root.querySelectorAll("[data-add-friend]").forEach(b => b.addEventListener("click", () => {
+        const g = state.games.find(x => x.id === b.getAttribute("data-add-friend"));
+        if (!g) return;
+        if (g.have >= g.total) return toast("Squad is already full.");
+        g.have += 1; save(); render(); toast("Added 1 friend to squad.");
+      }));
+      root.querySelectorAll("[data-del-game]").forEach(b => b.addEventListener("click", () => {
+        state.games = state.games.filter(x => x.id !== b.getAttribute("data-del-game"));
+        save(); render(); toast("Game removed.");
+      }));
+      root.querySelectorAll("[data-approve]").forEach(b => b.addEventListener("click", () => {
+        const [gid, rid] = b.getAttribute("data-approve").split(":");
+        const g = state.games.find(x => x.id === gid);
+        const r = g && (g.requests || []).find(q => q.id === rid);
+        if (!g || !r) return;
+        if (g.have >= g.total) return toast("Squad is already full.");
+        r.status = "approved";
+        g.have += 1;
+        save(); render(); toast(`${r.name} approved!`);
+      }));
+      root.querySelectorAll("[data-decline]").forEach(b => b.addEventListener("click", () => {
+        const [gid, rid] = b.getAttribute("data-decline").split(":");
+        const g = state.games.find(x => x.id === gid);
+        const r = g && (g.requests || []).find(q => q.id === rid);
+        if (!g || !r) return;
+        r.status = "declined";
+        save(); render(); toast(`Declined ${r.name}.`);
+      }));
+
+      // Join view events
+      root.querySelectorAll("[data-jsport]").forEach(b => b.addEventListener("click", () => { ui.joinSport = b.getAttribute("data-jsport"); render(); }));
+      const js = root.querySelector("#join-search");
+      if (js) js.addEventListener("input", (e) => {
+        ui.joinSearch = e.target.value;
+        const p = e.target.selectionStart;
+        render();
+        const n = document.getElementById("join-search");
+        if (n) { n.focus(); n.setSelectionRange(p, p); }
+      });
+      root.querySelectorAll("[data-open-join]").forEach(b => b.addEventListener("click", () => openJoinModal(b.getAttribute("data-open-join"))));
+      root.querySelectorAll("[data-go-manage]").forEach(b => b.addEventListener("click", () => setTab("host")));
+      root.querySelectorAll("[data-leave]").forEach(b => b.addEventListener("click", () => {
+        const g = state.games.find(x => x.id === b.getAttribute("data-leave"));
+        if (!g) return;
+        g.joinedByMe = false; g.myStatus = null; g.have = Math.max(1, g.have - 1);
+        save(); render(); toast("Left the game.");
+      }));
+      root.querySelectorAll("[data-cancel]").forEach(b => b.addEventListener("click", () => {
+        const g = state.games.find(x => x.id === b.getAttribute("data-cancel"));
+        if (!g) return;
+        g.myStatus = null;
+        g.requests = (g.requests || []).filter(r => !r.isMe);
+        save(); render(); toast("Request cancelled.");
+      }));
+    }
+
+    // Static global listeners
+    document.getElementById("brand-btn").addEventListener("click", () => setTab("sports"));
+    document.getElementById("portal-host-card").addEventListener("click", () => setTab("host"));
+    document.getElementById("portal-join-card").addEventListener("click", () => setTab("join"));
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => setTab(btn.getAttribute("data-tab"))));
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      save(); applyTheme();
+    });
+    document.getElementById("modal-bg").addEventListener("click", () => document.getElementById("modal").classList.add("hidden"));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.getElementById("modal").classList.add("hidden"); });
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      const keepTheme = state.theme;
+      localStorage.removeItem(STORE_KEY);
+      state = seed();
+      state.theme = keepTheme;
+      save(); render(); toast("Sample data reset.");
+    });
+
+    render();
+  })();
+  </script>
+</body>
+</html>
